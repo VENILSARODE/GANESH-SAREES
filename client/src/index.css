@@ -1,0 +1,369 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-saree-charcoal bg-saree-cream;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair;
+  }
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFDF9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7A1C1C;
+}
+
+/* Skeleton Loading Animation */
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f3f3f3 25%, #e6e6e6 50%, #f3f3f3 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+/* Indian decorative border border-gold-dots */
+.gold-dotted-border {
+  border: 2px dashed #D4AF37;
+  border-spacing: 5px;
+}
+
+/* Hide native browser spinner arrows on monetary amount inputs */
+.no-spinners::-webkit-outer-spin-button,
+.no-spinners::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-spinners {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Two-column layout for receipt metadata (used on-screen preview and in print) */
+.receipt-metadata-two-col {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+.receipt-metadata-col-left {
+  flex: 0 0 55% !important;
+  width: 55% !important;
+  max-width: 55% !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+.receipt-metadata-col-right {
+  flex: 0 0 45% !important;
+  width: 45% !important;
+  max-width: 45% !important;
+  text-align: right !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+/* Print Media Styles for Isolated Thermal & Standard Receipts */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 0mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 80mm !important;
+    max-width: 80mm !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Reset layout constraints from POSLayout & fixed containers in print */
+  #root,
+  #root > div,
+  main,
+  .overflow-hidden,
+  .overflow-y-auto,
+  .h-screen,
+  .w-screen {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    position: static !important;
+  }
+
+  /* Hide screen-only chrome, sidebars, navigations, headers, and action buttons */
+  aside,
+  nav,
+  header,
+  footer,
+  button,
+  .no-print,
+  .no-print *,
+  .print\:hidden {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Dedicated 80mm thermal receipt styling: Shifted 5mm towards left side (padding-left: 0mm) and 8mm safe right margin */
+  .pos-receipt-print-wrapper,
+  .thermal-receipt-80mm {
+    width: 80mm !important;
+    max-width: 80mm !important;
+    margin: 0 !important;
+    padding-left: 0mm !important;
+    padding-right: 8mm !important;
+    padding-top: 2mm !important;
+    padding-bottom: 12mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+    visibility: visible !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    line-height: 1.25 !important;
+  }
+
+  /* Clean Two-Column Layout for Metadata: Strictly side-by-side on all screens/print */
+  .receipt-metadata-two-col {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .receipt-metadata-col-left {
+    flex: 0 0 55% !important;
+    width: 55% !important;
+    max-width: 55% !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+  .receipt-metadata-col-right {
+    flex: 0 0 45% !important;
+    width: 45% !important;
+    max-width: 45% !important;
+    text-align: right !important;
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+
+  .pos-receipt-print-wrapper *,
+  .thermal-receipt-80mm * {
+    visibility: visible !important;
+    box-sizing: border-box !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+  }
+
+  /* Normal plain Segoe UI font weights - clear and not thick */
+  .pos-receipt-print-wrapper .font-normal,
+  .thermal-receipt-80mm .font-normal {
+    font-weight: 400 !important;
+  }
+  .pos-receipt-print-wrapper .font-medium,
+  .thermal-receipt-80mm .font-medium {
+    font-weight: 500 !important;
+  }
+  .pos-receipt-print-wrapper .font-semibold,
+  .thermal-receipt-80mm .font-semibold,
+  .pos-receipt-print-wrapper .font-bold,
+  .thermal-receipt-80mm .font-bold,
+  .pos-receipt-print-wrapper strong,
+  .thermal-receipt-80mm strong {
+    font-weight: 600 !important;
+  }
+  .pos-receipt-print-wrapper .font-black,
+  .thermal-receipt-80mm .font-black {
+    font-weight: 700 !important;
+  }
+
+  /* Reset container cards inside receipt wrapper in print */
+  .pos-receipt-print-wrapper > div,
+  .thermal-receipt-80mm > div {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  /* Solid crisp hairline dividers in print */
+  .pos-receipt-print-wrapper .border-b,
+  .pos-receipt-print-wrapper .border-t,
+  .thermal-receipt-80mm .border-b,
+  .thermal-receipt-80mm .border-t {
+    border-style: solid !important;
+    border-color: #000000 !important;
+    border-width: 1px !important;
+  }
+
+  /* Tables strictly fit within 70mm usable width (80mm minus 5mm left and 5mm right) */
+  .pos-receipt-print-wrapper table,
+  .thermal-receipt-80mm table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    font-size: 10px !important;
+  }
+
+  .pos-receipt-print-wrapper th,
+  .thermal-receipt-80mm th {
+    padding-bottom: 3px !important;
+    border-bottom: 1px solid #000000 !important;
+    font-weight: 600 !important;
+    font-size: 9.5px !important;
+    text-transform: uppercase !important;
+  }
+
+  .pos-receipt-print-wrapper td,
+  .thermal-receipt-80mm td {
+    padding: 2.5px 0 !important;
+    vertical-align: top !important;
+    border-bottom: none !important;
+  }
+
+  .pos-receipt-print-wrapper th:nth-child(1),
+  .pos-receipt-print-wrapper td:nth-child(1),
+  .thermal-receipt-80mm th:nth-child(1),
+  .thermal-receipt-80mm td:nth-child(1) {
+    width: 46% !important;
+    text-align: left !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    padding-right: 3px !important;
+  }
+
+  .pos-receipt-print-wrapper th:nth-child(2),
+  .pos-receipt-print-wrapper td:nth-child(2),
+  .thermal-receipt-80mm th:nth-child(2),
+  .thermal-receipt-80mm td:nth-child(2) {
+    width: 12% !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  .pos-receipt-print-wrapper th:nth-child(3),
+  .pos-receipt-print-wrapper td:nth-child(3),
+  .thermal-receipt-80mm th:nth-child(3),
+  .thermal-receipt-80mm td:nth-child(3) {
+    width: 21% !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+    padding-right: 2px !important;
+  }
+
+  .pos-receipt-print-wrapper th:nth-child(4),
+  .pos-receipt-print-wrapper td:nth-child(4),
+  .thermal-receipt-80mm th:nth-child(4),
+  .thermal-receipt-80mm td:nth-child(4) {
+    width: 21% !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  /* Remove decorative boxes around GST, totals, savings */
+  .pos-receipt-print-wrapper .bg-gray-50,
+  .pos-receipt-print-wrapper .bg-emerald-50,
+  .pos-receipt-print-wrapper .bg-red-100,
+  .pos-receipt-print-wrapper .bg-gray-50\/80,
+  .thermal-receipt-80mm .bg-gray-50,
+  .thermal-receipt-80mm .bg-emerald-50,
+  .thermal-receipt-80mm .bg-red-100,
+  .thermal-receipt-80mm .bg-gray-50\/80 {
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  /* High contrast pure black for thermal 203dpi print heads */
+  .pos-receipt-print-wrapper p,
+  .pos-receipt-print-wrapper span,
+  .pos-receipt-print-wrapper td,
+  .pos-receipt-print-wrapper th,
+  .pos-receipt-print-wrapper strong,
+  .pos-receipt-print-wrapper h1,
+  .pos-receipt-print-wrapper h2,
+  .pos-receipt-print-wrapper h3,
+  .pos-receipt-print-wrapper div {
+    color: #000000 !important;
+  }
+
+  /* Barcode centered, solid pure black bars, transparent background */
+  .pos-receipt-print-wrapper svg,
+  .thermal-receipt-80mm svg {
+    max-width: 60mm !important;
+    height: 28px !important;
+    margin: 4px auto 2px auto !important;
+    display: block !important;
+    background: transparent !important;
+  }
+
+  /* Prevent any full-width background rect from being drawn or filled black */
+  .pos-receipt-print-wrapper svg > rect,
+  .thermal-receipt-80mm svg > rect {
+    display: none !important;
+    fill: none !important;
+  }
+
+  /* Only barcode stripes inside <g> are filled with solid black */
+  .pos-receipt-print-wrapper svg g rect,
+  .thermal-receipt-80mm svg g rect {
+    fill: #000000 !important;
+  }
+}
